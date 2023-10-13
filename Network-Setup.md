@@ -28,7 +28,6 @@ This network will have an external and internal network for security
    az group create --name $resourceGroup --location $location
    az network vnet create --name $vnetName --resource-group $resourceGroup --address-prefixes $vnetAddressPrefix --subnet-name $dmzsubnetName --subnet-prefixes $dmzsubnetAddressPrefix
 az network vnet create --name $vnetName --resource-group $resourceGroup --address-prefixes $vnetAddressPrefix --subnet-name $internalSubnetName --subnet-prefixes $internalSubnetAddressPrefix
-```
 
    These commands will create a VPC with internal and external subnets, using the specified IP ranges.
 
