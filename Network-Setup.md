@@ -1,7 +1,10 @@
 
 # VPC Network Configuration Documentation
 
+
 This documentation provides guidance on configuring the VPC network for a microservice-based website blog hosted on Azure. It covers the setup of SSH keys, VPC with internal and external subnets, application and network security groups, firewall rules, and the deployment of a virtual machine to the external subnet.
+
+# Step 1 Network setup
 
 ## SSH Key Setup
 
@@ -12,19 +15,23 @@ SSH keys are used for secure remote access to the virtual machine. Follow the st
    source $HOME/Scripts/setup/azure/azure-config.sh
    az sshkey create --name $sshKeyName --resource-group $resourceGroup --location $location --public-key $sshKeyPath
    ```
-   This command will generate an SSH key pair and save the public key to the specified location.
+   This command will take a local key, and upload it to azure where it can be used in the project resource group. 
 
 ## VPC Setup
 
-The Virtual Private Cloud (VPC) provides network isolation and security for the microservice-based website. Follow the steps below to set up the VPC with internal and external subnets:
+This network will have an external and internal network for security
 
 1. Create the VPC and subnets by running the following commands in a terminal window:
    ```
    source $HOME/Scripts/setup/azure/azure-config.sh
    az group create --name $resourceGroup --location $location
    az network vnet create --name $vnetName --resource-group $resourceGroup --address-prefixes $vnetAddressPrefix --subnet-name $dmzsubnetName --subnet-prefixes $dmzsubnetAddressPrefix
-   ```
+az network vnet create --name $vnetName --resource-group $resourceGroup --address-prefixes $vnetAddressPrefix --subnet-name $internalSubnetName --subnet-prefixes $internalSubnetAddressPrefix
+```
+
    These commands will create a VPC with internal and external subnets, using the specified IP ranges.
+
+# Step 2: Security
 
 ## Application and Network Security Groups
 
@@ -33,11 +40,13 @@ Security groups are used to control inbound and outbound traffic to the microser
 1. Create the necessary security groups by running the following commands in a terminal window:
    ```
    source $HOME/Scripts/setup/azure/azure-config.sh
-   az network asg create --resource-group $resourceGroup --name myAsgWebServers --location $location
-   az network asg create --resource-group $resourceGroup --name Servers --location $location
+   az network asg create --resource-group $resourceGroup --name $webServers --location $location
+   az network asg create --resource-group $resourceGroup --name $internalServers --location $location
    az network nsg create --resource-group $resourceGroup --name $webNsg
+
+   az network nsg create --resource-group $resourceGroup --name $internalNsg
    ```
-   These commands will create the required security groups for the microservice-based website.
+   This is important because the two groups need to be isolated from eachother
 
 ## Firewall Rules
 
@@ -46,7 +55,9 @@ Firewall rules are essential for controlling network traffic and protecting the 
 1. Ensure that the Cloudflare DNS IP range is stored in a configuration file.
 2. Use a bash loop scripting to read the IP ranges from the configuration file and create the necessary firewall rules to forward traffic from the domain name and block port 80 and 443 traffic from other sources.
 
-## Virtual Machine Deployment
+
+
+# Step 3: Virtual Machine Deployment
 
 A virtual machine (VM) is deployed to the external subnet to host the microservice-based website. Follow the steps below to deploy the VM:
 
