@@ -15,7 +15,8 @@ SSH keys are used for secure remote access to the virtual machine. Follow the st
    source $HOME/Scripts/setup/azure/azure-config.sh
    az sshkey create --name $sshKeyName --resource-group $resourceGroup --location $location --public-key $sshKeyPath
    ```
-   This command will take a local key, and upload it to azure where it can be used in the project resource group. 
+   
+This command will take a local key, and upload it to azure where it can be used in the project resource group. 
 
 ## VPC Setup
 
