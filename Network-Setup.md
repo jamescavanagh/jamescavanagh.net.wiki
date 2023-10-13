@@ -4,6 +4,8 @@
 
 This documentation provides guidance on configuring the VPC network for a microservice-based website blog hosted on Azure. It covers the setup of SSH keys, VPC with internal and external subnets, application and network security groups, firewall rules, and the deployment of a virtual machine to the external subnet.
 
+The code is listed in the bash build files in different steps
+
 # Step 1 Network setup
 
 ## SSH Key Setup
