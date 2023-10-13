@@ -141,7 +141,8 @@ source vm_variables.json
 echo "VM Name: $name"
 echo "VM IP Address: $publicIpAddress"
 echo "VM OS Disk Size (GB): $storageProfile_osDisk_diskSizeGb"
-   ```
+   
+    ```
 
 
    This command will create a VM with the specified parameters, including the SSH key values and disk size.
