@@ -114,7 +114,7 @@ Note: Make sure to replace `$resourceGroup` and `$webNsg` with the appropriate v
 A virtual machine (VM) is deployed to the external subnet to host the microservice-based website. Follow the steps below to deploy the VM:
 
 1. Create the VM by running the following command in a terminal window:
-   ```
+   ```bash
 !/bin/bash
 source ~/Scripts/setup/azure/azure-config.sh
 
@@ -141,8 +141,7 @@ source vm_variables.json
 echo "VM Name: $name"
 echo "VM IP Address: $publicIpAddress"
 echo "VM OS Disk Size (GB): $storageProfile_osDisk_diskSizeGb"
-   
-    ```
+```
 
 
    This command will create a VM with the specified parameters, including the SSH key values and disk size.
