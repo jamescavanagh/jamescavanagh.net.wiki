@@ -97,6 +97,11 @@ az network nsg rule create --resource-group $resourceGroup --nsg-name $webNsg --
 az network nsg rule create --resource-group $resourceGroup --nsg-name $webNsg --name AllowTailscaleVPN --priority 300 --source-address-prefixes '*' --destination-port-ranges 41641 --access Allow --protocol Tcp
 ```
 
+In the context of Azure Network Security Groups (NSGs), the rules are evaluated in a sequential order based on their priority. When a network packet matches a rule, the evaluation stops, and the action defined in that rule is applied.
+
+In the case of implementing a whitelist approach, it is not necessary to explicitly block the blacklist IPs before listing the whitelist IPs in the NSG rules. This is because the NSG rules are evaluated in order, and if a packet matches a whitelist rule, it will be allowed, and the evaluation will stop. If a packet does not match any whitelist rule, it will continue to the next rule in the NSG until a match is found or the end of the rules is reached.
+
+
 This script reads each IP range from the `cloudflare_ips.txt` file and creates firewall rules accordingly. It allows inbound traffic from Cloudflare IP ranges on ports 80 and 443, blocks inbound traffic from other sources on ports 80 and 443, and allows inbound traffic on port 41641 for Tailscale VPN.
 
 Note: Make sure to replace `$resourceGroup` and `$webNsg` with the appropriate variables representing the resource group and network security group names.
