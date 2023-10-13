@@ -1,4 +1,4 @@
-```markdown
+
 # VPC Network Configuration Documentation
 
 This documentation provides guidance on configuring the VPC network for a microservice-based website blog hosted on Azure. It covers the setup of SSH keys, VPC with internal and external subnets, application and network security groups, firewall rules, and the deployment of a virtual machine to the external subnet.
@@ -59,12 +59,4 @@ A virtual machine (VM) is deployed to the external subnet to host the microservi
 ## Summary
 
 In this documentation, we have covered the configuration steps for the VPC network in a microservice-based website hosted on Azure. By following these steps, you will have set up SSH keys, created the VPC with internal and external subnets, configured application and network security groups, defined firewall rules, and deployed a virtual machine to the external subnet. These steps adhere to best practices for network deployment on Azure, ensuring secure and efficient operation of the microservice-based website.
-```
 
-Feedback:
-- The documentation is clear and easy to follow.
-- The steps are well-organized and provide clear instructions for each configuration task.
-- The use of code blocks for commands enhances readability and makes it easier for users to copy and execute the commands.
-- The documentation could benefit from adding explanations of why certain steps are important and how they relate to industry best practices. This would provide users with a better understanding of the underlying principles and help them make informed decisions.
-- Consider providing additional details or examples for certain steps, such as the firewall rules configuration, to make it easier for users to implement them correctly.
-- Overall, the documentation provides a good starting point for setting up the VPC network configuration for a microservice-based website on Azure.
