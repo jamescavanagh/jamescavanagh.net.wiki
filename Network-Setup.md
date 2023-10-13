@@ -113,8 +113,35 @@ A virtual machine (VM) is deployed to the external subnet to host the microservi
 
 1. Create the VM by running the following command in a terminal window:
    ```
-   az vm create --resource-group $resourceGroup --name $vmName --image $vmImage --vnet-name $vnetName --subnet $dmzSubnetName --ssh-key-values $sshKeyValue --size $vmSize --os-disk-size-gb $vmDiskSize --output json --verbose
+!/bin/bash
+source ~/Scripts/setup/azure/azure-config.sh
+
+# Run the VM creation command and capture the JSON output
+vm_json=$(az vm create \
+  --resource-group $resourceGroup \
+  --name $vmName \
+  --image Ubuntu2204 \
+  --vnet-name $vnetName \
+  --subnet $dmzSubnetName \
+  --ssh-key-values $sshKeyValue  \
+  --size $vmSize \
+  --os-disk-size-gb $vmDiskSize \
+  --output json \
+  --verbose)
+
+# Save the captured JSON output as Bash variables in a file
+echo "$vm_json" > vm_variables.json
+
+# Source the Bash variables from the file
+source vm_variables.json
+
+# Access the captured variables as needed
+echo "VM Name: $name"
+echo "VM IP Address: $publicIpAddress"
+echo "VM OS Disk Size (GB): $storageProfile_osDisk_diskSizeGb"
    ```
+
+
    This command will create a VM with the specified parameters, including the SSH key values and disk size.
 
 ## Summary
