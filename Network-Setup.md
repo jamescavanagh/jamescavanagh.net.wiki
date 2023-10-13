@@ -101,10 +101,6 @@ This script reads each IP range from the `cloudflare_ips.txt` file and creates f
 
 Note: Make sure to replace `$resourceGroup` and `$webNsg` with the appropriate variables representing the resource group and network security group names.
 
-By following these steps, you will have configured the necessary firewall rules to meet the specified requirements for the microservice-based website network deployment on Azure.
-
-Let me know if you need further assistance or have any more questions!
-
 
 # Step 3: Virtual Machine Deployment
 
