@@ -115,7 +115,6 @@ A virtual machine (VM) is deployed to the external subnet to host the microservi
 
 1. Create the VM by running the following command in a terminal window:
    ```
-
 !/bin/bash
 source ~/Scripts/setup/azure/azure-config.sh
 
